@@ -1,0 +1,142 @@
+.sidebar {
+  width: 320px;
+  min-width: 320px;
+  height: 100vh;
+  background: var(--mat-sys-surface-container);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+.sidebar-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px 12px;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.client-form {
+  padding: 8px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.client-form mat-form-field {
+  width: 100%;
+}
+
+.btn-save {
+  margin-top: 4px;
+}
+
+.selection-controls {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.selection-controls button {
+  flex: 1;
+  font-size: 0.8rem;
+}
+
+.client-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.client-item {
+  border-bottom: 1px solid var(--mat-sys-outline-variant, rgba(255, 255, 255, 0.06));
+}
+
+.client-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.client-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.client-name {
+  font-weight: 500;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.client-meta {
+  font-size: 0.78rem;
+  color: var(--mat-sys-on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-paid {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #4caf50;
+}
+
+.icon-pending {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.btn-detail {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.btn-detail:hover {
+  opacity: 1;
+}
+
+.horario-row {
+  display: flex;
+  gap: 8px;
+}
+
+.horario-row mat-form-field {
+  flex: 1;
+}
+
+.lugar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.lugar-item {
+  border-bottom: 1px solid var(--mat-sys-outline-variant, rgba(255, 255, 255, 0.06));
+  height: auto !important;
+  padding: 12px 16px !important;
+}

@@ -1,0 +1,16 @@
+<div class="calendar">
+  <calendar-header [currentMonthLabel]="currentMonthLabel()" (previousMonth)="previousMonth()" (nextMonth)="nextMonth()"
+    (goToToday)="goToToday()" />
+
+  <calendar-grid [currentDate]="currentDate()" [reuniones]="reuniones()" (dayClick)="onDayClick($event)"
+    (reunionClick)="onReunionClick($event)" />
+</div>
+
+@if (showForm() && selectedDate()) {
+<app-reunion-form [fecha]="selectedDate()!" [clientes]="clientes()" (close)="closeForm()"
+  (created)="onReunionCreated()" />
+}
+
+@if (selectedReunion()) {
+<app-reunion-detail [reunion]="selectedReunion()!" (close)="closeDetail()" (deleted)="onReunionDeleted()" />
+}

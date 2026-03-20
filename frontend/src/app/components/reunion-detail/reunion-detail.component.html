@@ -1,0 +1,61 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Detalles de la Reunion</h3>
+      <button mat-icon-button (click)="onClose()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="detail-row">
+        <mat-icon class="detail-icon">person</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Cliente</span>
+          <span class="detail-value">{{ reunion().cliente_nombre }} {{ reunion().cliente_apellidos }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <mat-icon class="detail-icon">calendar_today</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Fecha</span>
+          <span class="detail-value">{{ reunion().fecha }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <mat-icon class="detail-icon">schedule</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Hora</span>
+          <span class="detail-value">{{ reunion().hora.substring(0, 5) }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <mat-icon class="detail-icon">place</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Lugar</span>
+          <span class="detail-value">{{ reunion().lugar_nombre }}</span>
+        </div>
+      </div>
+
+      @if (reunion().descripcion) {
+      <div class="detail-row">
+        <mat-icon class="detail-icon">notes</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Descripcion</span>
+          <span class="detail-value description">{{ reunion().descripcion }}</span>
+        </div>
+      </div>
+      }
+    </div>
+
+    <div class="modal-footer">
+      <button mat-button color="warn" (click)="onDelete()">
+        <mat-icon>delete</mat-icon> Eliminar
+      </button>
+      <button mat-stroked-button (click)="onClose()">Cerrar</button>
+    </div>
+  </div>
+</div>

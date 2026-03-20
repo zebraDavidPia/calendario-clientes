@@ -1,0 +1,22 @@
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.nav-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.month-label {
+    font-size: 1.4rem;
+    font-weight: 400;
+    text-transform: capitalize;
+    min-width: 200px;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 0.02em;
+}

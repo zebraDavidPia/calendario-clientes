@@ -1,0 +1,90 @@
+.detail-container {
+    max-width: 640px;
+    margin: 32px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.detail-card {
+    padding: 8px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.label {
+    font-weight: 500;
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.value {
+    font-size: 1rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.badge.paid {
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+}
+
+.badge.pending {
+    background: rgba(255, 152, 0, 0.15);
+    color: #ff9800;
+}
+
+.badge mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.btn-toggle-paid {
+    margin: 8px 0 16px;
+}
+
+.section-title {
+    margin: 16px 0 8px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.cuenta-edit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cuenta-edit mat-form-field {
+    flex: 1;
+}
+
+.btn-delete {
+    align-self: flex-start;
+}

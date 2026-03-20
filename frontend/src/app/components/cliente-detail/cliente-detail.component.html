@@ -1,0 +1,62 @@
+@if (cliente(); as c) {
+<div class="detail-container">
+    <div class="detail-header">
+        <button mat-icon-button (click)="volver()" class="btn-back">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h2>{{ c.nombre }} {{ c.apellidos }}</h2>
+    </div>
+
+    <mat-card class="detail-card">
+        <mat-card-header>
+            <mat-card-title>Información del cliente</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="info-row">
+                <span class="label">Nombre</span>
+                <span class="value">{{ c.nombre }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Apellidos</span>
+                <span class="value">{{ c.apellidos }}</span>
+            </div>
+
+            <mat-divider />
+
+            <div class="info-row status-row">
+                <span class="label">Estado de pago</span>
+                <span class="badge" [class.paid]="c.pagado" [class.pending]="!c.pagado">
+                    <mat-icon>{{ c.pagado ? 'check_circle' : 'schedule' }}</mat-icon>
+                    {{ c.pagado ? 'Pagado' : 'Pendiente' }}
+                </span>
+            </div>
+
+            <button mat-stroked-button [color]="c.pagado ? 'warn' : 'primary'" (click)="togglePagado()"
+                class="btn-toggle-paid">
+                <mat-icon>{{ c.pagado ? 'undo' : 'payments' }}</mat-icon>
+                {{ c.pagado ? 'Marcar como pendiente' : 'Marcar como pagado' }}
+            </button>
+
+            <mat-divider />
+
+            <h3 class="section-title">Modificar cuenta</h3>
+            <div class="cuenta-edit">
+                <mat-form-field appearance="outline">
+                    <mat-label>Cuenta (€)</mat-label>
+                    <input matInput type="number" [ngModel]="editCuenta()" (ngModelChange)="editCuenta.set($event)"
+                        step="0.01" />
+                    <span matTextPrefix>€&nbsp;</span>
+                </mat-form-field>
+                <button mat-flat-button color="primary" (click)="guardarCuenta()">
+                    <mat-icon>save</mat-icon> Guardar
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <button mat-flat-button color="warn" (click)="eliminarCliente()" class="btn-delete">
+        <mat-icon>delete</mat-icon> Eliminar cliente
+    </button>
+</div>
+}

@@ -1,0 +1,39 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  color-scheme: dark;
+  @include mat.theme((color: (theme-type: dark,
+        primary: mat.$azure-palette,
+        tertiary: mat.$violet-palette,
+      ),
+      typography: Roboto,
+      density: -1,
+    ));
+
+  // Override to neutral monochrome
+  --mat-sys-primary: #c8c8c8;
+  --mat-sys-on-primary: #1a1a1a;
+  --mat-sys-primary-container: #2a2c2e;
+  --mat-sys-on-primary-container: #e0e0e0;
+  --mat-sys-secondary: #a0a0a0;
+  --mat-sys-on-secondary: #1a1a1a;
+  --mat-sys-secondary-container: #2a2c2e;
+  --mat-sys-on-secondary-container: #d0d0d0;
+  --mat-sys-tertiary: #a0a0a0;
+  --mat-sys-on-tertiary: #1a1a1a;
+}
+
+body {
+  color-scheme: dark;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}

@@ -1,0 +1,14 @@
+<div class="calendar-header">
+    <div class="nav-group">
+        <button mat-icon-button (click)="previousMonth.emit()" matTooltip="Mes anterior">
+            <mat-icon>chevron_left</mat-icon>
+        </button>
+        <h2 class="month-label">{{ currentMonthLabel() }}</h2>
+        <button mat-icon-button (click)="nextMonth.emit()" matTooltip="Mes siguiente">
+            <mat-icon>chevron_right</mat-icon>
+        </button>
+    </div>
+    <button mat-stroked-button (click)="goToToday.emit()">
+        <mat-icon>today</mat-icon> Hoy
+    </button>
+</div>

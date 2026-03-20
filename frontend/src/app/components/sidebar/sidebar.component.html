@@ -1,0 +1,81 @@
+<div class="sidebar">
+    <div class="sidebar-section">
+        <div class="sidebar-header">
+            <h2>Clientes</h2>
+            <button mat-mini-fab color="primary" (click)="toggleForm()" matTooltip="Nuevo cliente">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
+
+        <div class="selection-controls">
+            <button mat-button (click)="selectAll()">
+                <mat-icon>select_all</mat-icon> Todos
+            </button>
+            <button mat-button (click)="deselectAll()">
+                <mat-icon>deselect</mat-icon> Ninguno
+            </button>
+        </div>
+
+        <mat-divider />
+
+        <mat-selection-list class="client-list" [multiple]="true">
+            @for (cliente of clientes(); track cliente.id) {
+            <mat-list-option [selected]="isSelected(cliente.id)" (click)="toggleSelection(cliente.id)"
+                class="client-item">
+                <div class="client-row">
+                    <div class="client-info">
+                        <span class="client-name">{{ cliente.nombre }} {{ cliente.apellidos }}</span>
+                        <span class="client-meta">
+                            {{ cliente.cuenta | number:'1.2-2' }} &#8364;
+                            @if (cliente.pagado) {
+                            <mat-icon class="icon-paid">check_circle</mat-icon>
+                            } @else {
+                            <mat-icon class="icon-pending">schedule</mat-icon>
+                            }
+                        </span>
+                    </div>
+                    <button mat-icon-button (click)="navigateToDetail(cliente.id, $event)" matTooltip="Detalles"
+                        class="btn-detail">
+                        <mat-icon>info_outline</mat-icon>
+                    </button>
+                </div>
+            </mat-list-option>
+            }
+        </mat-selection-list>
+    </div>
+
+    <mat-divider />
+
+    <div class="sidebar-section">
+        <div class="sidebar-header">
+            <h2>Lugares</h2>
+            <button mat-mini-fab color="primary" (click)="toggleLugarForm()" matTooltip="Nuevo lugar">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
+
+        <mat-list class="lugar-list">
+            @for (lugar of lugares(); track lugar.id) {
+            <mat-list-item class="lugar-item">
+                <div class="client-row">
+                    <div class="client-info">
+                        <span class="client-name">{{ lugar.nombre }}</span>
+                        <span class="client-meta">
+                            <mat-icon style="font-size: 14px; width: 14px; height: 14px;">place</mat-icon>
+                            {{ lugar.direccion }}
+                        </span>
+                        <span class="client-meta">
+                            <mat-icon style="font-size: 14px; width: 14px; height: 14px;">schedule</mat-icon>
+                            {{ lugar.horario_apertura.substring(0, 5) }} - {{ lugar.horario_cierre.substring(0, 5) }}
+                        </span>
+                    </div>
+                    <button mat-icon-button (click)="deleteLugar(lugar.id, $event)" matTooltip="Eliminar"
+                        class="btn-detail">
+                        <mat-icon>delete_outline</mat-icon>
+                    </button>
+                </div>
+            </mat-list-item>
+            }
+        </mat-list>
+    </div>
+</div>

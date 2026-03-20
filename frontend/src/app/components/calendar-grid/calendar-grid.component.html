@@ -1,0 +1,21 @@
+<div class="calendar-grid">
+    @for (day of weekDays; track day) {
+    <div class="weekday-header">{{ day }}</div>
+    }
+
+    @for (day of calendarDays(); track day.date.toISOString()) {
+    <div class="calendar-day" [class.other-month]="!day.isCurrentMonth" [class.today]="day.isToday"
+        (click)="onDayClick(day)">
+        <span class="day-number">{{ day.date.getDate() }}</span>
+        <div class="day-reuniones">
+            @for (reunion of day.reuniones; track reunion.id) {
+            <div class="reunion-chip" (click)="onReunionClick(reunion, $event)"
+                [matTooltip]="reunion.hora.substring(0, 5) + ' - ' + (reunion.lugar_nombre || '')">
+                <span class="chip-time">{{ reunion.hora.substring(0, 5) }}</span>
+                <span class="chip-name">{{ reunion.cliente_nombre }}</span>
+            </div>
+            }
+        </div>
+    </div>
+    }
+</div>

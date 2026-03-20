@@ -1,0 +1,72 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Nueva Reunion</h3>
+      <button mat-icon-button (click)="onClose()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="modal-body">
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha</mat-label>
+        <input matInput type="date" [value]="fecha()" disabled />
+        <mat-icon matPrefix>calendar_today</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Hora</mat-label>
+        <input matInput type="time" [ngModel]="hora()" (ngModelChange)="onHoraChange($event)" name="hora" required />
+        <mat-icon matPrefix>schedule</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Lugar</mat-label>
+        <mat-select [ngModel]="lugarId()" (ngModelChange)="onLugarChange($event)" name="lugar" required>
+          @for (lugar of lugares(); track lugar.id) {
+          <mat-option [value]="lugar.id" [disabled]="lugar.disponible === false">
+            {{ lugar.nombre }}
+            @if (lugar.disponible === false) {
+            (Reservado)
+            }
+          </mat-option>
+          }
+        </mat-select>
+        <mat-icon matPrefix>place</mat-icon>
+      </mat-form-field>
+
+      @if (horarioWarning()) {
+      <div class="warning-msg">
+        <mat-icon>warning</mat-icon>
+        {{ horarioWarning() }}
+      </div>
+      }
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cliente</mat-label>
+        <mat-select [ngModel]="clienteId()" (ngModelChange)="clienteId.set($event)" name="cliente" required>
+          @for (cliente of clientes(); track cliente.id) {
+          <mat-option [value]="cliente.id">
+            {{ cliente.nombre }} {{ cliente.apellidos }}
+          </mat-option>
+          }
+        </mat-select>
+        <mat-icon matPrefix>person</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descripcion</mat-label>
+        <textarea matInput placeholder="Descripcion de la reunion" [ngModel]="descripcion()"
+          (ngModelChange)="descripcion.set($event)" name="descripcion" rows="3"></textarea>
+        <mat-icon matPrefix>notes</mat-icon>
+      </mat-form-field>
+
+      <div class="modal-footer">
+        <button mat-button type="button" (click)="onClose()">Cancelar</button>
+        <button mat-flat-button color="primary" type="submit">
+          <mat-icon>save</mat-icon> Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
